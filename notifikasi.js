@@ -10,7 +10,7 @@ function notifCard(notif) {
 
   let link = "";
   if (notif.orderId !== "") {
-    link = `<a href="DetailPesanan.html?id=${notif.orderId}" class="detail-link">Lihat pesanan</a>`;
+    link = `<a href="detail_pesanan.html?id=${notif.orderId}" class="detail-link">Lihat pesanan</a>`;
   }
 
   return `

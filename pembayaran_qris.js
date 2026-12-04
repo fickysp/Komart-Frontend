@@ -12,7 +12,7 @@ function showPayment() {
   const checkout = getCheckout();
 
   if (cart.length === 0 || checkout === null) {
-    window.location.href = "Keranjang.html";
+    window.location.href = "keranjang.html";
     return false;
   }
 
@@ -28,7 +28,7 @@ function showPayment() {
 
 function finishPayment() {
   completeOrder();
-  window.location.href = "PembayaranSukses.html";
+  window.location.href = "pembayaran_sukses.html";
 }
 
 const isReady = showPayment();

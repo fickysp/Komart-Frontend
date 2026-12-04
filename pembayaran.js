@@ -46,7 +46,7 @@ function showSummary() {
   const cart = getCart();
 
   if (cart.length === 0) {
-    window.location.href = "Keranjang.html";
+    window.location.href = "keranjang.html";
     return;
   }
 
@@ -174,9 +174,9 @@ function continuePay() {
 
   if (selectedMethod === "Bayar di kasir") {
     completeOrder();
-    window.location.href = "PembayaranSukses.html";
+    window.location.href = "pembayaran_sukses.html";
   } else {
-    window.location.href = "PembayaranQris.html";
+    window.location.href = "pembayaran_qris.html";
   }
 }
 

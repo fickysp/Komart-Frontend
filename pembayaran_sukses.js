@@ -14,7 +14,7 @@ function showSuccess() {
   document.getElementById("custName").textContent = order.customerName;
   document.getElementById("custPhone").textContent = order.customerPhone;
   document.getElementById("custEmail").textContent = order.customerEmail;
-  document.getElementById("detailLink").href = "DetailPesanan.html?id=" + order.id;
+  document.getElementById("detailLink").href = "detail_pesanan.html?id=" + order.id;
 
   if (order.method === "Bayar di kasir") {
     document.getElementById("successTitle").textContent = "Pesanan berhasil dibuat";

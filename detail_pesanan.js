@@ -181,7 +181,7 @@ function fillCart(cart) {
   }
 
   saveCart(cart);
-  window.location.href = "Keranjang.html";
+  window.location.href = "keranjang.html";
 }
 
 function orderAgain() {
@@ -208,7 +208,7 @@ function showDetail() {
   currentOrder = findOrder();
 
   if (currentOrder === null) {
-    window.location.href = "Riwayat.html";
+    window.location.href = "riwayat.html";
     return;
   }
 

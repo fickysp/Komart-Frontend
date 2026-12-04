@@ -57,7 +57,7 @@ function showQueue() {
   document.getElementById("queueRest").textContent = info.rest;
   document.getElementById("queueTime").textContent = info.time;
   document.getElementById("queueFill").style.width = info.progress + "%";
-  document.getElementById("queueLink").href = "DetailPesanan.html?id=" + order.id;
+  document.getElementById("queueLink").href = "detail_pesanan.html?id=" + order.id;
 
   const chip = document.getElementById("queueChip");
   const icon = document.getElementById("queueIcon");

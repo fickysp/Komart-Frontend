@@ -15,7 +15,7 @@ function storeLink(storeName) {
   if (store === null) {
     return "index.html";
   }
-  return "DetailToko.html?store=" + store.id;
+  return "detail_toko.html?store=" + store.id;
 }
 
 function itemHtml(item, index) {

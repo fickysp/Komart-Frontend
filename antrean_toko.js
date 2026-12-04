@@ -53,7 +53,7 @@ function storeCard(store) {
 }
 
 function openStore(storeId) {
-  window.location.href = "DetailToko.html?store=" + storeId;
+  window.location.href = "detail_toko.html?store=" + storeId;
 }
 
 function showStores() {

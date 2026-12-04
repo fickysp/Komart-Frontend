@@ -41,7 +41,7 @@ function showQueue() {
   }
 
   document.getElementById("myNumber").textContent = queueText(order.queueNumber) + " (" + order.status + ")";
-  myQueue.href = "DetailPesanan.html?id=" + order.id;
+  myQueue.href = "detail_pesanan.html?id=" + order.id;
   myQueue.classList.remove("d-none");
 }
 
@@ -81,7 +81,7 @@ function showPage() {
   currentStore = getStore();
 
   if (currentStore === null) {
-    window.location.href = "AntreanToko.html";
+    window.location.href = "antrean_toko.html";
     return;
   }
 

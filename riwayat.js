@@ -68,7 +68,7 @@ function orderCard(order) {
             <p class="history-label">${totalLabel}</p>
             <p class="history-total">${formatRupiah(order.total)}</p>
           </div>
-          <a href="DetailPesanan.html?id=${order.id}" class="detail-link">Lihat detail</a>
+          <a href="detail_pesanan.html?id=${order.id}" class="detail-link">Lihat detail</a>
         </div>
       </article>
     </div>`;
