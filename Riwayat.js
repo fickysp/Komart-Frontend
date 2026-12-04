@@ -6,14 +6,20 @@ const filterButtons = document.getElementsByClassName("history-filter");
 
 let activeFilter = "Semua";
 
-function filterOrders(history) {
+function matchFilter(order) {
   if (activeFilter === "Semua") {
-    return history;
+    return true;
   }
+  if (activeFilter === "Berlangsung") {
+    return order.status === "Menunggu" || order.status === "Diproses";
+  }
+  return order.status === activeFilter;
+}
 
+function filterOrders(history) {
   const result = [];
   for (let i = 0; i < history.length; i++) {
-    if (history[i].status === activeFilter) {
+    if (matchFilter(history[i])) {
       result.push(history[i]);
     }
   }
@@ -97,7 +103,33 @@ function showList() {
 
 function selectFilter(status) {
   activeFilter = status;
-  for (let i = 0; i < filterButtons.length; i++) {
+  function clearHistory() {
+  const history = getHistory();
+  const remaining = [];
+  for (let i = 0; i < history.length; i++) {
+    if (history[i].status === "Menunggu" || history[i].status === "Diproses") {
+      remaining.push(history[i]);
+    }
+  }
+
+  if (remaining.length === history.length) {
+    showToast("Belum ada pesanan selesai atau dibatalkan untuk dihapus");
+    return;
+  }
+
+  askConfirm("Hapus riwayat pesanan", "Pesanan yang sudah selesai atau dibatalkan akan dihapus. Pesanan yang masih berlangsung tetap disimpan.", "Hapus riwayat", function () {
+    saveHistory(remaining);
+    updateOrders();
+    showToast("Riwayat pesanan dihapus");
+    showHistory();
+  });
+}
+
+document.getElementById("clearBtn").addEventListener("click", function () {
+  clearHistory();
+});
+
+for (let i = 0; i < filterButtons.length; i++) {
     if (filterButtons[i].dataset.status === status) {
       filterButtons[i].classList.add("active");
     } else {

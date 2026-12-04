@@ -16,7 +16,7 @@ function showPayment() {
     return false;
   }
 
-  const total = getSubtotal(cart) + SERVICE_FEE;
+  const total = getSubtotal(cart);
 
   document.getElementById("qrisStore").textContent = getStores(cart).join(", ");
   document.getElementById("qrisMethod").textContent = checkout.method;

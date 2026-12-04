@@ -17,12 +17,27 @@ function findOrder() {
 function pickupText(status) {
   if (status === "Diproses") {
     return "Pesananmu sedang disiapkan";
+  } else if (status === "Siap diambil") {
+    return "Pesananmu sudah siap diambil";
   } else if (status === "Selesai") {
-    return "Pesananmu sudah selesai, selamat menikmati";
+    return "Pesanan sudah diterima, selamat menikmati";
   } else if (status === "Dibatalkan") {
     return "Pesanan ini sudah dibatalkan";
   } else {
     return "Pesananmu sedang menunggu giliran";
+  }
+}
+
+function servingInfo(order) {
+  if (order.status === "Menunggu") {
+    const ahead = peopleAhead(order);
+    return "Sedang dilayani " + servingNow(order) + ", sekitar " + ((ahead + 1) * MINUTES_EACH) + " menit lagi";
+  } else if (order.status === "Diproses") {
+    return "Pesananmu sedang dibuat, sebentar lagi siap";
+  } else if (order.status === "Siap diambil") {
+    return "Silakan ambil pesananmu di toko";
+  } else {
+    return "Terima kasih sudah memesan di Komart";
   }
 }
 
@@ -32,7 +47,7 @@ function itemHtml(item) {
     noteHtml = `
       <p class="item-note">
         <span class="icon">sticky_note_2</span>
-        ${item.note}
+        ${safeText(item.note)}
       </p>`;
   }
 
@@ -67,10 +82,11 @@ function showLeft(order) {
   document.getElementById("pickupNumber").textContent = order.queueNumber;
 
   const pickupServing = document.getElementById("pickupServing");
-  if (order.status === "Selesai" || order.status === "Dibatalkan") {
+  if (order.status === "Dibatalkan") {
     pickupServing.classList.add("d-none");
   } else {
-    pickupServing.textContent = "Sedang dilayani " + servingText(order.servingNumber) + ", sekitar " + order.waitMinutes + " menit lagi";
+    pickupServing.classList.remove("d-none");
+    pickupServing.textContent = servingInfo(order);
   }
 }
 
@@ -84,7 +100,6 @@ function showRight(order) {
   document.getElementById("itemList").innerHTML = itemsHtml;
 
   document.getElementById("detailSubtotal").textContent = formatRupiah(order.subtotal);
-  document.getElementById("detailFee").textContent = formatRupiah(order.serviceFee);
   document.getElementById("detailTotal").textContent = formatRupiah(order.total);
   document.getElementById("detailName").textContent = order.customerName;
   document.getElementById("detailPhone").textContent = order.customerPhone;
@@ -95,30 +110,101 @@ function showRight(order) {
   const text = document.getElementById("payText");
   setStatus(chip, icon, text, order.payStatus);
   text.textContent = order.method + " (" + order.payStatus + ")";
+
+  const cancelBtn = document.getElementById("cancelBtn");
+  if (order.status === "Menunggu") {
+    cancelBtn.classList.remove("d-none");
+  } else {
+    cancelBtn.classList.add("d-none");
+  }
 }
 
-function orderAgain() {
-  const cart = getCart();
+function cancelOrder() {
+  let refundText = "";
+  if (currentOrder.payStatus === "Lunas") {
+    refundText = " Dana " + formatRupiah(currentOrder.total) + " akan dikembalikan ke " + currentOrder.method + ".";
+  }
 
+  askConfirm("Batalkan pesanan", "Pesanan " + queueText(currentOrder.queueNumber) + " di " + currentOrder.storeName + " akan dibatalkan." + refundText, "Ya, batalkan", function () {
+    const history = getHistory();
+    for (let i = 0; i < history.length; i++) {
+      if (history[i].id === currentOrder.id) {
+        history[i].status = "Dibatalkan";
+        history[i].seenStatus = "Dibatalkan";
+        if (history[i].payStatus === "Lunas") {
+          history[i].payStatus = "Dikembalikan";
+        } else {
+          history[i].payStatus = "Dibatalkan";
+        }
+      }
+    }
+
+    saveHistory(history);
+    cancelAdmin(currentOrder);
+    updateOrders();
+    addNotif("Pesanan dibatalkan", "Pesanan " + queueText(currentOrder.queueNumber) + " di " + currentOrder.storeName + " sudah dibatalkan.", "cancel", currentOrder.id);
+    showToast("Pesanan berhasil dibatalkan");
+    showDetail();
+  });
+}
+
+function fillCart(cart) {
   for (let i = 0; i < currentOrder.items.length; i++) {
     const item = currentOrder.items[i];
-    cart.push({
-      id: item.id,
-      name: item.name,
-      store: item.store,
-      price: item.price,
-      image: item.image,
-      quantity: item.quantity,
-      note: item.note,
-      serveType: item.serveType
-    });
+    let found = false;
+
+    for (let j = 0; j < cart.length; j++) {
+      const sameMenu = cart[j].id === item.id;
+      const sameNote = cart[j].note === item.note;
+      const sameServe = cart[j].serveType === item.serveType;
+      if (sameMenu && sameNote && sameServe) {
+        cart[j].quantity = cart[j].quantity + item.quantity;
+        if (cart[j].quantity > MAX_QTY) {
+          cart[j].quantity = MAX_QTY;
+        }
+        found = true;
+      }
+    }
+
+    if (found === false) {
+      cart.push({
+        id: item.id,
+        name: item.name,
+        store: item.store,
+        price: item.price,
+        image: item.image,
+        quantity: item.quantity,
+        note: item.note,
+        serveType: item.serveType
+      });
+    }
   }
 
   saveCart(cart);
   window.location.href = "Keranjang.html";
 }
 
+function orderAgain() {
+  const storeName = currentOrder.storeName;
+
+  if (storeOpen(storeName) === false) {
+    showToast(storeName + " sedang tutup, coba lagi saat toko buka");
+    return;
+  }
+
+  const cart = getCart();
+  if (cart.length > 0 && cart[0].store !== storeName) {
+    askConfirm("Ganti isi keranjang", "Keranjangmu berisi menu dari " + cart[0].store + ". Satu pesanan hanya bisa dari satu toko, jadi isi keranjang akan diganti.", "Ganti keranjang", function () {
+      fillCart([]);
+    });
+    return;
+  }
+
+  fillCart(cart);
+}
+
 function showDetail() {
+  updateOrders();
   currentOrder = findOrder();
 
   if (currentOrder === null) {
@@ -128,10 +214,19 @@ function showDetail() {
 
   showLeft(currentOrder);
   showRight(currentOrder);
+  updateBadge();
 }
 
 document.getElementById("reorderBtn").addEventListener("click", function () {
   orderAgain();
 });
 
+document.getElementById("cancelBtn").addEventListener("click", function () {
+  cancelOrder();
+});
+
 showDetail();
+
+setInterval(function () {
+  showDetail();
+}, 5000);

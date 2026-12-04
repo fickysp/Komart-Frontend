@@ -2,22 +2,79 @@ const searchInput = document.getElementById("searchInput");
 const chipAll = document.getElementById("chipAll");
 const chipPopular = document.getElementById("chipPopular");
 const emptySearch = document.getElementById("emptySearch");
+const storeList = document.getElementById("storeList");
 const storeItems = document.getElementsByClassName("store-item");
 
 let popularOnly = false;
 
-function showOpen() {
-  for (let i = 0; i < storeItems.length; i++) {
-    const item = storeItems[i];
-    const statusText = item.getElementsByClassName("open-status")[0];
+function storeCard(store) {
+  let badge = "";
+  let popular = "no";
+  if (store.popular) {
+    popular = "yes";
+    badge = `
+      <span class="fire-badge">
+        <span class="icon">local_fire_department</span>
+      </span>`;
+  }
 
-    if (isOpen(item.dataset.open, item.dataset.close)) {
-      statusText.textContent = "Buka";
-      statusText.classList.remove("closed");
-    } else {
-      statusText.textContent = "Tutup";
-      statusText.classList.add("closed");
-    }
+  let statusText = "Buka";
+  let openClass = "open-status";
+  if (storeOpen(store.name) === false) {
+    statusText = "Tutup";
+    openClass = "open-status closed";
+  }
+
+  return `
+    <div class="col-12 col-sm-6 col-lg-3 store-item" data-name="${store.name}" data-popular="${popular}">
+      <article class="store-card" data-id="${store.id}" tabindex="0" role="button" aria-label="Buka ${store.name}">
+        <div class="position-relative">
+          <img src="./assets/Toko${store.id}.jpg" alt="${store.name}" class="store-img">
+          ${badge}
+        </div>
+        <h3 class="store-name">${store.name}</h3>
+        <p class="store-desc">${store.desc}</p>
+        <div class="store-rating">
+          <span class="rating">
+            <span class="icon star">star</span>
+            ${store.rating}
+          </span>
+          <span class="${openClass}">${statusText}</span>
+        </div>
+        <div class="store-bottom">
+          <span class="store-queue">Antrean: <span class="queue-count">${store.queue}</span></span>
+          <span class="store-hours">
+            <span class="icon">schedule</span>
+            ${store.hours}
+          </span>
+        </div>
+      </article>
+    </div>`;
+}
+
+function openStore(storeId) {
+  window.location.href = "DetailToko.html?store=" + storeId;
+}
+
+function showStores() {
+  let html = "";
+  for (let i = 0; i < STORE_LIST.length; i++) {
+    html = html + storeCard(findStore(STORE_LIST[i].id));
+  }
+  storeList.innerHTML = html;
+
+  const cards = document.getElementsByClassName("store-card");
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
+    card.addEventListener("click", function () {
+      openStore(card.dataset.id);
+    });
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openStore(card.dataset.id);
+      }
+    });
   }
 }
 
@@ -74,11 +131,4 @@ searchInput.addEventListener("input", function () {
   filterStores();
 });
 
-for (let i = 0; i < storeItems.length; i++) {
-  const item = storeItems[i];
-  item.addEventListener("click", function () {
-    window.location.href = "DetailToko.html?store=" + item.dataset.id;
-  });
-}
-
-showOpen();
+showStores();

@@ -41,9 +41,10 @@
         </a>
       </nav>
 
-      <button type="button" class="bell-btn" aria-label="Notifikasi">
+      <a href="Notifikasi.html" class="bell-btn" aria-label="Notifikasi">
         <span class="icon">notifications</span>
-      </button>
+        <span class="bell-dot d-none"></span>
+      </a>
     </div>
   </header>
 
@@ -68,138 +69,36 @@
       </button>
     </div>
 
-    <div class="row g-3 g-lg-4" id="storeList">
-        <div class="col-12 col-sm-6 col-lg-3 store-item" data-id="KedaiNasiMadura" data-name="Kedai Nasi Madura" data-popular="yes" data-open="08.00" data-close="17.00">
-          <article class="store-card">
-            <div class="position-relative">
-              <img src="./assets/TokoKedaiNasiMadura.jpg" alt="Kedai Nasi Madura" class="store-img">
-              <span class="fire-badge">
-                <span class="icon">local_fire_department</span>
-              </span>
-            </div>
-            <h3 class="store-name">Kedai Nasi Madura</h3>
-            <p class="store-desc">Gurih, bumbu khas Nusa Madura</p>
-            <div class="store-rating">
-              <span class="rating">
-                <span class="icon star">star</span>
-                4,9 (2,1RB)
-              </span>
-              <span class="open-status">Buka</span>
-            </div>
-            <div class="store-bottom">
-              <span class="store-queue">Antrean: <span class="queue-count">10</span></span>
-              <span class="store-hours">
-                <span class="icon">schedule</span>
-                08.00-17.00
-              </span>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-3 store-item" data-id="TahuLontong" data-name="Tahu Lontong Lemongan" data-popular="no" data-open="08.00" data-close="17.00">
-          <article class="store-card">
-            <div class="position-relative">
-              <img src="./assets/TokoTahuLontong.jpg" alt="Tahu Lontong Lemongan" class="store-img">
-            </div>
-            <h3 class="store-name">Tahu Lontong Lemongan</h3>
-            <p class="store-desc">Tahu lontong khas Lamongan</p>
-            <div class="store-rating">
-              <span class="rating">
-                <span class="icon star">star</span>
-                4,9 (312)
-              </span>
-              <span class="open-status">Buka</span>
-            </div>
-            <div class="store-bottom">
-              <span class="store-queue">Antrean: <span class="queue-count">7</span></span>
-              <span class="store-hours">
-                <span class="icon">schedule</span>
-                08.00-17.00
-              </span>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-3 store-item" data-id="WarungJakarta" data-name="Warung Jakarta" data-popular="yes" data-open="07.00" data-close="16.00">
-          <article class="store-card">
-            <div class="position-relative">
-              <img src="./assets/TokoWarungJakarta.jpg" alt="Warung Jakarta" class="store-img">
-              <span class="fire-badge">
-                <span class="icon">local_fire_department</span>
-              </span>
-            </div>
-            <h3 class="store-name">Warung Jakarta</h3>
-            <p class="store-desc">Soto Betawi dan es teh legendaris</p>
-            <div class="store-rating">
-              <span class="rating">
-                <span class="icon star">star</span>
-                5,0 (1,5RB)
-              </span>
-              <span class="open-status">Buka</span>
-            </div>
-            <div class="store-bottom">
-              <span class="store-queue">Antrean: <span class="queue-count">9</span></span>
-              <span class="store-hours">
-                <span class="icon">schedule</span>
-                07.00-16.00
-              </span>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-12 col-sm-6 col-lg-3 store-item" data-id="DapurNusantara" data-name="Dapur Nusantara" data-popular="no" data-open="09.00" data-close="21.00">
-          <article class="store-card">
-            <div class="position-relative">
-              <img src="./assets/TokoDapurNusantara.jpg" alt="Dapur Nusantara" class="store-img">
-            </div>
-            <h3 class="store-name">Dapur Nusantara</h3>
-            <p class="store-desc">Nasi goreng dan mie rumahan</p>
-            <div class="store-rating">
-              <span class="rating">
-                <span class="icon star">star</span>
-                4,9 (980)
-              </span>
-              <span class="open-status">Buka</span>
-            </div>
-            <div class="store-bottom">
-              <span class="store-queue">Antrean: <span class="queue-count">4</span></span>
-              <span class="store-hours">
-                <span class="icon">schedule</span>
-                09.00-21.00
-              </span>
-            </div>
-          </article>
-        </div>
-
-    </div>
+    <div class="row g-3 g-lg-4" id="storeList"></div>
 
     <p class="empty-note d-none" id="emptySearch">Toko yang kamu cari tidak ditemukan.</p>
 
   </main>
 
   <nav class="bottom-nav">
-      <a href="index.html" class="bottom-link">
-        <span class="icon">home</span>
-        Beranda
-      </a>
-      <a href="AntreanToko.html" class="bottom-link active">
-        <span class="icon">format_list_bulleted</span>
-        Antrean
-      </a>
-      <a href="Keranjang.html" class="bottom-link">
-        <span class="nav-icon">
-          <span class="icon">shopping_bag</span>
-          <span class="cart-badge d-none">0</span>
-        </span>
-        Keranjang
-      </a>
-      <a href="Riwayat.html" class="bottom-link">
-        <span class="icon">history</span>
-        Riwayat
-      </a>
+    <a href="index.html" class="bottom-link">
+      <span class="icon">home</span>
+      Beranda
+    </a>
+    <a href="AntreanToko.html" class="bottom-link active">
+      <span class="icon">format_list_bulleted</span>
+      Antrean
+    </a>
+    <a href="Keranjang.html" class="bottom-link">
+      <span class="nav-icon">
+        <span class="icon">shopping_bag</span>
+        <span class="cart-badge d-none">0</span>
+      </span>
+      Keranjang
+    </a>
+    <a href="Riwayat.html" class="bottom-link">
+      <span class="icon">history</span>
+      Riwayat
+    </a>
   </nav>
 
   <script src="Script.js"></script>
+  <script src="Data.js"></script>
   <script src="AntreanToko.js"></script>
 </body>
 </html>

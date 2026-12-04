@@ -41,9 +41,10 @@
         </a>
       </nav>
 
-      <button type="button" class="bell-btn" aria-label="Notifikasi">
+      <a href="Notifikasi.html" class="bell-btn" aria-label="Notifikasi">
         <span class="icon">notifications</span>
-      </button>
+        <span class="bell-dot d-none"></span>
+      </a>
     </div>
   </header>
 
@@ -68,11 +69,18 @@
     </div>
 
     <div class="d-none" id="filledHistory">
-      <h1 class="page-title">Riwayat pesanan</h1>
+      <div class="section-head">
+        <h1 class="page-title">Riwayat pesanan</h1>
+        <button type="button" class="text-btn" id="clearBtn">
+          <span class="icon">delete</span>
+          Hapus riwayat
+        </button>
+      </div>
       <p class="page-sub">Lihat pesananmu dan pesan kembali menu favoritmu.</p>
 
-      <div class="chip-group mt-3">
+      <div class="chip-group mt-3 flex-wrap">
         <button type="button" class="chip history-filter active" data-status="Semua">Semua</button>
+        <button type="button" class="chip history-filter" data-status="Berlangsung">Berlangsung</button>
         <button type="button" class="chip history-filter" data-status="Selesai">Selesai</button>
         <button type="button" class="chip history-filter" data-status="Dibatalkan">Dibatalkan</button>
       </div>
@@ -83,29 +91,54 @@
 
   </main>
 
+  <div class="toast-box d-none" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+    <div class="modal-dialog confirm-dialog">
+      <div class="dialog confirm-box">
+        <div class="confirm-icon">
+          <span class="icon">warning</span>
+        </div>
+        <h2 class="confirm-title" id="confirmTitle">Batalkan pesanan</h2>
+        <p class="confirm-text" id="confirmText">Pesanan akan dibatalkan.</p>
+        <div class="row g-2">
+          <div class="col-6">
+            <button type="button" class="outline-btn" data-bs-dismiss="modal">Kembali</button>
+          </div>
+          <div class="col-6">
+            <button type="button" class="main-btn danger-btn" id="confirmBtn">Ya, batalkan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
-      <a href="index.html" class="bottom-link">
-        <span class="icon">home</span>
-        Beranda
-      </a>
-      <a href="AntreanToko.html" class="bottom-link">
-        <span class="icon">format_list_bulleted</span>
-        Antrean
-      </a>
-      <a href="Keranjang.html" class="bottom-link">
-        <span class="nav-icon">
-          <span class="icon">shopping_bag</span>
-          <span class="cart-badge d-none">0</span>
-        </span>
-        Keranjang
-      </a>
-      <a href="Riwayat.html" class="bottom-link active">
-        <span class="icon">history</span>
-        Riwayat
-      </a>
+    <a href="index.html" class="bottom-link">
+      <span class="icon">home</span>
+      Beranda
+    </a>
+    <a href="AntreanToko.html" class="bottom-link">
+      <span class="icon">format_list_bulleted</span>
+      Antrean
+    </a>
+    <a href="Keranjang.html" class="bottom-link">
+      <span class="nav-icon">
+        <span class="icon">shopping_bag</span>
+        <span class="cart-badge d-none">0</span>
+      </span>
+      Keranjang
+    </a>
+    <a href="Riwayat.html" class="bottom-link active">
+      <span class="icon">history</span>
+      Riwayat
+    </a>
   </nav>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="Script.js"></script>
+  <script src="Data.js"></script>
+  <script src="Confirm.js"></script>
   <script src="Riwayat.js"></script>
 </body>
 </html>
