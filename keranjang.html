@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="icon" href="./assets/icon.png">
-  <link rel="stylesheet" href="Style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -24,26 +24,27 @@
           <span class="icon">home</span>
           Beranda
         </a>
-        <a href="AntreanToko.html" class="top-link">
+        <a href="antrean_toko.html" class="top-link">
           <span class="icon">format_list_bulleted</span>
           Antrean
         </a>
-        <a href="Keranjang.html" class="top-link active">
+        <a href="keranjang.html" class="top-link active">
           <span class="nav-icon">
             <span class="icon">shopping_bag</span>
             <span class="cart-badge d-none">0</span>
           </span>
           Keranjang
         </a>
-        <a href="Riwayat.html" class="top-link">
+        <a href="riwayat.html" class="top-link">
           <span class="icon">history</span>
           Riwayat
         </a>
       </nav>
 
-      <button type="button" class="bell-btn" aria-label="Notifikasi">
+      <a href="notifikasi.html" class="bell-btn" aria-label="Notifikasi">
         <span class="icon">notifications</span>
-      </button>
+        <span class="bell-dot d-none"></span>
+      </a>
     </div>
   </header>
 
@@ -76,24 +77,20 @@
             <span class="summary-label" id="subtotalLabel">Subtotal (3 item)</span>
             <span class="summary-value" id="subtotalValue">Rp38.000</span>
           </div>
-          <div class="summary-row">
-            <span class="summary-label">Biaya layanan</span>
-            <span class="summary-value" id="feeValue">Rp3.000</span>
-          </div>
 
           <hr class="line">
 
           <div class="summary-row">
             <span class="total-label">Total</span>
-            <span class="total-value" id="totalValue">Rp41.000</span>
+            <span class="total-value" id="totalValue">Rp38.000</span>
           </div>
 
           <div class="info-box">
             <span class="icon">info</span>
-            <p>Nomor antrean akan terbit setelah anda melakukan konfirmasi pembayaran.</p>
+            <p id="cartInfo">Nomor antrean akan terbit setelah anda melakukan konfirmasi pembayaran.</p>
           </div>
 
-          <a href="Pembayaran.html" class="main-btn">Lanjutkan pesanan</a>
+          <a href="pembayaran.html" class="main-btn" id="nextBtn">Lanjutkan pesanan</a>
         </section>
       </div>
     </div>
@@ -101,28 +98,29 @@
   </main>
 
   <nav class="bottom-nav">
-      <a href="index.html" class="bottom-link">
-        <span class="icon">home</span>
-        Beranda
-      </a>
-      <a href="AntreanToko.html" class="bottom-link">
-        <span class="icon">format_list_bulleted</span>
-        Antrean
-      </a>
-      <a href="Keranjang.html" class="bottom-link active">
-        <span class="nav-icon">
-          <span class="icon">shopping_bag</span>
-          <span class="cart-badge d-none">0</span>
-        </span>
-        Keranjang
-      </a>
-      <a href="Riwayat.html" class="bottom-link">
-        <span class="icon">history</span>
-        Riwayat
-      </a>
+    <a href="index.html" class="bottom-link">
+      <span class="icon">home</span>
+      Beranda
+    </a>
+    <a href="antrean_toko.html" class="bottom-link">
+      <span class="icon">format_list_bulleted</span>
+      Antrean
+    </a>
+    <a href="keranjang.html" class="bottom-link active">
+      <span class="nav-icon">
+        <span class="icon">shopping_bag</span>
+        <span class="cart-badge d-none">0</span>
+      </span>
+      Keranjang
+    </a>
+    <a href="riwayat.html" class="bottom-link">
+      <span class="icon">history</span>
+      Riwayat
+    </a>
   </nav>
 
-  <script src="Script.js"></script>
-  <script src="Keranjang.js"></script>
+  <script src="script.js"></script>
+  <script src="data.js"></script>
+  <script src="keranjang.js"></script>
 </body>
 </html>

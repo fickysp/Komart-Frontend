@@ -3,24 +3,33 @@ const filledCart = document.getElementById("filledCart");
 const cartList = document.getElementById("cartList");
 
 function storePlace(storeName) {
-  if (storeName === "Warung Jakarta") {
-    return "Kemang";
-  } else if (storeName === "Dapur Nusantara") {
-    return "Tebet";
-  } else if (storeName === "Kedai Nasi Madura") {
-    return "Cikini";
-  } else {
-    return "Menteng";
+  const store = findStore(storeName);
+  if (store === null) {
+    return "Kantin";
   }
+  return store.place;
+}
+
+function storeLink(storeName) {
+  const store = findStore(storeName);
+  if (store === null) {
+    return "index.html";
+  }
+  return "detail_toko.html?store=" + store.id;
 }
 
 function itemHtml(item, index) {
+  let plusState = "";
+  if (item.quantity >= MAX_QTY) {
+    plusState = "disabled";
+  }
+
   let noteHtml = "";
   if (item.note !== "") {
     noteHtml = `
       <p class="item-note">
         <span class="icon">sticky_note_2</span>
-        ${item.note}
+        ${safeText(item.note)}
       </p>`;
   }
 
@@ -39,7 +48,7 @@ function itemHtml(item, index) {
           <span class="icon">remove</span>
         </button>
         <span class="qty-value">${item.quantity}</span>
-        <button type="button" class="qty-btn qty-plus cart-plus" data-index="${index}" aria-label="Tambah">
+        <button type="button" class="qty-btn qty-plus cart-plus" data-index="${index}" aria-label="Tambah" ${plusState}>
           <span class="icon">add</span>
         </button>
       </div>
@@ -64,7 +73,7 @@ function storeHtml(storeName, cart) {
           <h2 class="store-title">${storeName}</h2>
           <p class="store-meta">${storePlace(storeName)} | Ambil di restoran</p>
         </div>
-        <a href="index.html" class="add-link">Tambah menu lain</a>
+        <a href="${storeLink(storeName)}" class="add-link">Tambah menu lain</a>
       </div>
       ${itemsHtml}
     </section>`;
@@ -80,8 +89,19 @@ function showSummary(cart) {
 
   document.getElementById("subtotalLabel").textContent = "Subtotal (" + itemCount + " item)";
   document.getElementById("subtotalValue").textContent = formatRupiah(subtotal);
-  document.getElementById("feeValue").textContent = formatRupiah(SERVICE_FEE);
-  document.getElementById("totalValue").textContent = formatRupiah(subtotal + SERVICE_FEE);
+  document.getElementById("totalValue").textContent = formatRupiah(subtotal);
+
+  const store = findStore(cart[0].store);
+  const nextBtn = document.getElementById("nextBtn");
+  const cartInfo = document.getElementById("cartInfo");
+
+  if (storeOpen(cart[0].store)) {
+    nextBtn.classList.remove("d-none");
+    cartInfo.textContent = "Nomor antrean akan terbit setelah anda melakukan konfirmasi pembayaran.";
+  } else {
+    nextBtn.classList.add("d-none");
+    cartInfo.textContent = store.name + " sedang tutup. Pesanan bisa dilanjutkan saat toko buka (" + store.hours + ").";
+  }
 }
 
 function changeQty(index, change) {
@@ -89,6 +109,7 @@ function changeQty(index, change) {
   cart[index].quantity = cart[index].quantity + change;
 
   if (cart[index].quantity <= 0) {
+    showToast(cart[index].name + " dihapus dari keranjang");
     cart.splice(index, 1);
   }
 

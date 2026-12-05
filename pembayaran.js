@@ -6,13 +6,14 @@ const payInfo = document.getElementById("payInfo");
 const payBtn = document.getElementById("payBtn");
 
 let selectedMethod = "";
+let storeClosed = false;
 
 function fillCustomer() {
   const checkout = getCheckout();
 
   if (checkout === null) {
     nameInput.value = "Muhammad Ficky Al Wafi";
-    phoneInput.value = "089021xxxxxxx";
+    phoneInput.value = "089021234567";
     emailInput.value = "komart@email.com";
   } else {
     nameInput.value = checkout.name;
@@ -29,7 +30,7 @@ function storeBox(storeName, cart) {
       linesHtml = linesHtml + `
         <div class="order-line">
           <span>${item.quantity}x ${item.name}</span>
-          <span class="line-price">${formatRupiah(item.price * item.quantity)}</span>
+          <span class="fw-bold text-nowrap">${formatRupiah(item.price * item.quantity)}</span>
         </div>`;
     }
   }
@@ -45,7 +46,7 @@ function showSummary() {
   const cart = getCart();
 
   if (cart.length === 0) {
-    window.location.href = "Keranjang.html";
+    window.location.href = "keranjang.html";
     return;
   }
 
@@ -58,8 +59,13 @@ function showSummary() {
 
   const subtotal = getSubtotal(cart);
   document.getElementById("subtotalValue").textContent = formatRupiah(subtotal);
-  document.getElementById("feeValue").textContent = formatRupiah(SERVICE_FEE);
-  document.getElementById("totalValue").textContent = formatRupiah(subtotal + SERVICE_FEE);
+  document.getElementById("totalValue").textContent = formatRupiah(subtotal);
+
+  if (storeOpen(cart[0].store) === false) {
+    const store = findStore(cart[0].store);
+    storeClosed = true;
+    payInfo.textContent = store.name + " sedang tutup. Pembayaran bisa dilanjutkan saat toko buka (" + store.hours + ").";
+  }
 }
 
 function methodInfo(method) {
@@ -84,6 +90,10 @@ function selectMethod(radio) {
     }
   }
 
+  if (storeClosed) {
+    return;
+  }
+
   payInfo.textContent = methodInfo(selectedMethod);
   payBtn.disabled = false;
 }
@@ -96,16 +106,55 @@ function checkInput(input, isValid) {
   }
 }
 
+function onlyDigits(text) {
+  const digits = "0123456789";
+  for (let i = 0; i < text.length; i++) {
+    if (digits.includes(text[i]) === false) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function phoneValid(phone) {
+  if (phone.startsWith("08") === false) {
+    return false;
+  }
+  if (phone.length < 10 || phone.length > 13) {
+    return false;
+  }
+  return onlyDigits(phone);
+}
+
+function emailValid(email) {
+  const atPosition = email.indexOf("@");
+  const dotPosition = email.lastIndexOf(".");
+
+  if (email.includes(" ")) {
+    return false;
+  }
+  if (atPosition < 1) {
+    return false;
+  }
+  if (dotPosition < atPosition + 2) {
+    return false;
+  }
+  if (dotPosition === email.length - 1) {
+    return false;
+  }
+  return true;
+}
+
 function isValid() {
   const nameFilled = nameInput.value.trim() !== "";
-  const phoneFilled = phoneInput.value.trim() !== "";
-  const emailCorrect = emailInput.value.includes("@") && emailInput.value.includes(".");
+  const phoneCorrect = phoneValid(phoneInput.value.trim());
+  const emailCorrect = emailValid(emailInput.value.trim());
 
   checkInput(nameInput, nameFilled);
-  checkInput(phoneInput, phoneFilled);
+  checkInput(phoneInput, phoneCorrect);
   checkInput(emailInput, emailCorrect);
 
-  if (nameFilled && phoneFilled && emailCorrect) {
+  if (nameFilled && phoneCorrect && emailCorrect) {
     return true;
   }
   return false;
@@ -125,9 +174,9 @@ function continuePay() {
 
   if (selectedMethod === "Bayar di kasir") {
     completeOrder();
-    window.location.href = "PembayaranSukses.html";
+    window.location.href = "pembayaran_sukses.html";
   } else {
-    window.location.href = "PembayaranQris.html";
+    window.location.href = "pembayaran_qris.html";
   }
 }
 

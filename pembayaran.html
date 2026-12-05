@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="icon" href="./assets/icon.png">
-  <link rel="stylesheet" href="Style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -24,26 +24,27 @@
           <span class="icon">home</span>
           Beranda
         </a>
-        <a href="AntreanToko.html" class="top-link">
+        <a href="antrean_toko.html" class="top-link">
           <span class="icon">format_list_bulleted</span>
           Antrean
         </a>
-        <a href="Keranjang.html" class="top-link active">
+        <a href="keranjang.html" class="top-link active">
           <span class="nav-icon">
             <span class="icon">shopping_bag</span>
             <span class="cart-badge d-none">0</span>
           </span>
           Keranjang
         </a>
-        <a href="Riwayat.html" class="top-link">
+        <a href="riwayat.html" class="top-link">
           <span class="icon">history</span>
           Riwayat
         </a>
       </nav>
 
-      <button type="button" class="bell-btn" aria-label="Notifikasi">
+      <a href="notifikasi.html" class="bell-btn" aria-label="Notifikasi">
         <span class="icon">notifications</span>
-      </button>
+        <span class="bell-dot d-none"></span>
+      </a>
     </div>
   </header>
 
@@ -64,20 +65,20 @@
 
           <div class="mb-3">
             <label for="nameInput" class="field-label">Nama Pelanggan</label>
-            <input type="text" id="nameInput" class="form-control text-input" placeholder="Masukkan nama kamu">
+            <input type="text" id="nameInput" class="form-control text-input" placeholder="Masukkan nama kamu" maxlength="50">
             <div class="invalid-feedback">Nama pelanggan wajib diisi.</div>
           </div>
 
           <div class="row gx-3">
             <div class="col-12 col-md-6 mb-3">
               <label for="phoneInput" class="field-label">Nomor telepon</label>
-              <input type="tel" id="phoneInput" class="form-control text-input" placeholder="Contoh: 0812xxxxxxxx">
-              <div class="invalid-feedback">Nomor telepon wajib diisi.</div>
+              <input type="tel" id="phoneInput" class="form-control text-input" placeholder="Contoh: 081234567890" maxlength="13" inputmode="numeric">
+              <div class="invalid-feedback">Isi 10 sampai 13 angka, diawali 08.</div>
             </div>
             <div class="col-12 col-md-6 mb-3">
               <label for="emailInput" class="field-label">Email</label>
               <input type="email" id="emailInput" class="form-control text-input" placeholder="Contoh: nama@email.com">
-              <div class="invalid-feedback">Email belum benar.</div>
+              <div class="invalid-feedback">Format email belum benar, contoh nama@email.com.</div>
             </div>
           </div>
 
@@ -125,16 +126,12 @@
             <span class="summary-label">Subtotal</span>
             <span class="summary-value" id="subtotalValue">Rp38.000</span>
           </div>
-          <div class="summary-row">
-            <span class="summary-label">Biaya layanan</span>
-            <span class="summary-value" id="feeValue">Rp3.000</span>
-          </div>
 
           <hr class="line">
 
           <div class="summary-row">
             <span class="total-label">Total pembayaran</span>
-            <span class="total-value" id="totalValue">Rp41.000</span>
+            <span class="total-value" id="totalValue">Rp38.000</span>
           </div>
 
           <div class="info-box">
@@ -150,28 +147,29 @@
   </main>
 
   <nav class="bottom-nav">
-      <a href="index.html" class="bottom-link">
-        <span class="icon">home</span>
-        Beranda
-      </a>
-      <a href="AntreanToko.html" class="bottom-link">
-        <span class="icon">format_list_bulleted</span>
-        Antrean
-      </a>
-      <a href="Keranjang.html" class="bottom-link active">
-        <span class="nav-icon">
-          <span class="icon">shopping_bag</span>
-          <span class="cart-badge d-none">0</span>
-        </span>
-        Keranjang
-      </a>
-      <a href="Riwayat.html" class="bottom-link">
-        <span class="icon">history</span>
-        Riwayat
-      </a>
+    <a href="index.html" class="bottom-link">
+      <span class="icon">home</span>
+      Beranda
+    </a>
+    <a href="antrean_toko.html" class="bottom-link">
+      <span class="icon">format_list_bulleted</span>
+      Antrean
+    </a>
+    <a href="keranjang.html" class="bottom-link active">
+      <span class="nav-icon">
+        <span class="icon">shopping_bag</span>
+        <span class="cart-badge d-none">0</span>
+      </span>
+      Keranjang
+    </a>
+    <a href="riwayat.html" class="bottom-link">
+      <span class="icon">history</span>
+      Riwayat
+    </a>
   </nav>
 
-  <script src="Script.js"></script>
-  <script src="Pembayaran.js"></script>
+  <script src="script.js"></script>
+  <script src="data.js"></script>
+  <script src="pembayaran.js"></script>
 </body>
 </html>

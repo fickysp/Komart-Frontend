@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
   <link rel="icon" href="./assets/icon.png">
-  <link rel="stylesheet" href="Style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -24,26 +24,27 @@
           <span class="icon">home</span>
           Beranda
         </a>
-        <a href="AntreanToko.html" class="top-link active">
+        <a href="antrean_toko.html" class="top-link active">
           <span class="icon">format_list_bulleted</span>
           Antrean
         </a>
-        <a href="Keranjang.html" class="top-link">
+        <a href="keranjang.html" class="top-link">
           <span class="nav-icon">
             <span class="icon">shopping_bag</span>
             <span class="cart-badge d-none">0</span>
           </span>
           Keranjang
         </a>
-        <a href="Riwayat.html" class="top-link">
+        <a href="riwayat.html" class="top-link">
           <span class="icon">history</span>
           Riwayat
         </a>
       </nav>
 
-      <button type="button" class="bell-btn" aria-label="Notifikasi">
+      <a href="notifikasi.html" class="bell-btn" aria-label="Notifikasi">
         <span class="icon">notifications</span>
-      </button>
+        <span class="bell-dot d-none"></span>
+      </a>
     </div>
   </header>
 
@@ -56,7 +57,7 @@
       <h1 class="page-title" id="storeTitle">Warung Jakarta</h1>
     </div>
 
-    <section class="profile">
+    <section class="profile p-3">
       <div class="row g-3 g-md-4">
         <div class="col-12 col-md-5">
           <img src="./assets/TokoWarungJakarta.jpg" alt="Foto toko" class="profile-img" id="storeImage">
@@ -100,7 +101,7 @@
               </div>
             </div>
 
-            <a href="DetailPesanan.html" class="my-queue d-none" id="myQueue">
+            <a href="detail_pesanan.html" class="my-queue d-none" id="myQueue">
               <span>Antreanmu di toko ini: <strong id="myNumber">A-9</strong></span>
               <span class="my-link">
                 Lihat detail
@@ -117,12 +118,13 @@
         <h2 class="section-title">Menu di toko ini</h2>
         <span class="menu-count" id="menuCount">3 menu</span>
       </div>
-      <p class="menu-hint">Pilih menu, atur jumlah dan catatan, lalu tambahkan ke keranjang.</p>
+      <p class="menu-hint mt-1 mb-3">Pilih menu, atur jumlah dan catatan, lalu tambahkan ke keranjang.</p>
 
       <div class="row g-3 g-lg-4" id="menuList"></div>
+      <p class="empty-note d-none" id="emptyMenu">Toko ini belum menampilkan menu di Komart.</p>
     </section>
 
-    <div class="cart-space"></div>
+    <div class="py-5"></div>
 
   </main>
 
@@ -134,11 +136,13 @@
         <p class="bar-total" id="barTotal">Rp38.000</p>
       </div>
     </div>
-    <a href="Keranjang.html" class="main-btn bar-btn">
+    <a href="keranjang.html" class="main-btn bar-btn">
       Lihat keranjang
       <span class="icon">arrow_forward</span>
     </a>
   </div>
+
+  <div class="toast-box d-none" id="toast" role="status" aria-live="polite"></div>
 
   <div class="modal" id="menuModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-dialog menu-dialog">
@@ -199,12 +203,29 @@
 
               <label class="note-box" for="noteInput">
                 <span class="icon">sticky_note_2</span>
-                <input type="text" id="noteInput" placeholder="Catatan untuk toko" autocomplete="off">
+                <input type="text" id="noteInput" placeholder="Catatan untuk toko" maxlength="80" autocomplete="off">
               </label>
 
               <div class="serve-toggle">
                 <button type="button" class="serve-option active" id="dineBtn">Di Tempat</button>
                 <button type="button" class="serve-option" id="takeBtn">Bungkus</button>
+              </div>
+
+              <div class="info-box warn-box d-none" id="closedNote">
+                <span class="icon">info</span>
+                <p id="closedText">Toko sedang tutup.</p>
+              </div>
+
+              <div class="info-box warn-box flex-wrap d-none" id="conflictBox">
+                <p id="conflictText">Keranjangmu berisi menu dari toko lain.</p>
+                <div class="row g-2 w-100 m-0">
+                  <div class="col-6 ps-0">
+                    <button type="button" class="outline-btn small-btn" id="keepBtn">Batal</button>
+                  </div>
+                  <div class="col-6 pe-0">
+                    <button type="button" class="main-btn small-btn" id="swapBtn">Ganti keranjang</button>
+                  </div>
+                </div>
               </div>
 
               <button type="button" class="main-btn" id="addBtn">
@@ -220,30 +241,31 @@
   </div>
 
   <nav class="bottom-nav">
-      <a href="index.html" class="bottom-link">
-        <span class="icon">home</span>
-        Beranda
-      </a>
-      <a href="AntreanToko.html" class="bottom-link active">
-        <span class="icon">format_list_bulleted</span>
-        Antrean
-      </a>
-      <a href="Keranjang.html" class="bottom-link">
-        <span class="nav-icon">
-          <span class="icon">shopping_bag</span>
-          <span class="cart-badge d-none">0</span>
-        </span>
-        Keranjang
-      </a>
-      <a href="Riwayat.html" class="bottom-link">
-        <span class="icon">history</span>
-        Riwayat
-      </a>
+    <a href="index.html" class="bottom-link">
+      <span class="icon">home</span>
+      Beranda
+    </a>
+    <a href="antrean_toko.html" class="bottom-link active">
+      <span class="icon">format_list_bulleted</span>
+      Antrean
+    </a>
+    <a href="keranjang.html" class="bottom-link">
+      <span class="nav-icon">
+        <span class="icon">shopping_bag</span>
+        <span class="cart-badge d-none">0</span>
+      </span>
+      Keranjang
+    </a>
+    <a href="riwayat.html" class="bottom-link">
+      <span class="icon">history</span>
+      Riwayat
+    </a>
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="Script.js"></script>
-  <script src="Dialog.js"></script>
-  <script src="DetailToko.js"></script>
+  <script src="script.js"></script>
+  <script src="data.js"></script>
+  <script src="dialog.js"></script>
+  <script src="detail_toko.js"></script>
 </body>
 </html>
